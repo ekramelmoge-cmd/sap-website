@@ -25,7 +25,7 @@ FONTS = ""
 NAV = [
     ("about", "About us", [("Who we are", "who-we-are"), ("Mission and vision", "mission"), ("Organizational values", "values")]),
     ("approach", "Our approach", [("Cradle-to-career framework", "framework"), ("Systems change", "systems-change"), ("Community engagement", "community-engagement"), ("Collaborative partnerships", "partnerships"), ("Equity and economic mobility", "equity")]),
-    ("work", "Our work", [("Education and student success", "education"), ("College and career readiness", "college-career"), ("Workforce development", "workforce"), ("Entrepreneurship", "entrepreneurship"), ("Youth and family wellbeing", "wellbeing"), ("Community and economic development", "community-development")]),
+    ("work", "Our work", [("Education and student success", "education"), ("College and career readiness", "college-career"), ("Workforce development", "workforce"), ("Entrepreneurship", "entrepreneurship"), ("Youth and family wellbeing", "wellbeing"), ("Public health", "public-health"), ("Community and economic development", "community-development")]),
     ("research", "Research & impact", [("Research and publications", "publications"), ("Community data", "community-data"), ("Impact reports", "impact-reports"), ("Community stories", "stories"), ("Resources and insights", "resources")]),
     ("partners", "Our partners", [("Educational institutions", "education-partners"), ("Employers", "employers"), ("Community organizations", "community-organizations"), ("Government agencies", "government"), ("Philanthropic partners", "philanthropy")]),
     ("get-involved", "Get involved", [("Become a partner", "become-a-partner"), ("Donate", "donate"), ("Volunteer", "volunteer"), ("Support our work", "support")]),
@@ -56,9 +56,12 @@ WORK = [
     ("entrepreneurship", "Entrepreneurship", "Support for people starting and growing businesses, as a route to ownership, income and local jobs.",
      ["Guidance for new and growing business owners", "Financial education for entrepreneurs", "Connections to capital and technical assistance providers"],
      "A local business owner at their place of business."),
-    ("wellbeing", "Youth and family wellbeing", "Health and stability shape what happens in school and at work. This area covers youth development, wellness and public health, with families at the center.",
-     ["Youth development and wellness", "Culturally responsive health navigation", "Family and community engagement"],
-     "Families at an SAP community wellness event."),
+    ("wellbeing", "Youth and family wellbeing", "Young people do well when they belong somewhere and their families are involved. This area covers youth development, wellness and family engagement.",
+     ["Youth development and leadership", "Wellness activities for young people", "Family and community engagement"],
+     "Families at an SAP community event."),
+    ("public-health", "Public health", "Health shapes what is possible in school and at work. We help families find care, understand their options and stay well, in Somali and English.",
+     ["Culturally responsive health navigation: help finding care and wellness resources", "Health education for families, in Somali and English", "Connections to clinics and public health programs"],
+     "SAP staff with a family at a health education session or resource event."),
     ("community-development", "Community and economic development", "Housing knowledge, financial education and community research that strengthen the conditions families live in.",
      ["Housing and financial education", "Community research and needs assessment", "Advocacy for systems that work for our community"],
      "Community members at a housing or financial education workshop."),
@@ -167,7 +170,7 @@ def home():
 </div></section>
 
 <section class="band on-navy"><div class="wrap">
-  <div class="head"><h2>Our work</h2><p>Six areas of work cover the pathway. Families often take part in more than one, and staff coordinate across them.</p></div>
+  <div class="head"><h2>Our work</h2><p>Our areas of work cover the whole pathway. Families often take part in more than one, and staff coordinate across them.</p></div>
   <div class="split split-even">
     """ + photo("An SAP program in session: a workshop, mentoring session or family meeting. Landscape orientation.", "tall") + """
     <ul class="rows">""" + work_rows + """</ul>
@@ -479,7 +482,8 @@ WORK_FOR = {
     "college-career": ("High school students, recent graduates, adult learners and their families.", [3, 4, 5]),
     "workforce": ("Job seekers, working adults looking for better employment, and employers who want to hire from our community.", [6]),
     "entrepreneurship": ("People planning a business and owners of existing small businesses.", [7]),
-    "wellbeing": ("Young people and families, including those looking for health care and wellness resources.", [0, 1, 2, 3]),
+    "wellbeing": ("Young people and their parents and caregivers.", [0, 1, 2, 3]),
+    "public-health": ("Families and individuals who need help finding health care, understanding their options or staying well.", None),
     "community-development": ("Renters, prospective homeowners and households working toward financial stability.", [7]),
 }
 PARTNER_WAYS = {
@@ -494,6 +498,13 @@ PARTNER_WAYS = {
 def extra(slug, anchor):
     if slug == "work":
         who, stages = WORK_FOR[anchor]
+        if stages is None:
+            return ('<div><h2>Who this is for</h2><p>%s</p></div><div><h2>Where this sits on the pathway</h2>'
+                    '<p>Health supports every stage of the pathway. A child who is well can learn, and an adult who is well can work. '
+                    'Staff in this area work alongside our education and workforce teams, so a family that comes to us for one kind of help can find the others.</p>'
+                    '<p><a class="more" href="approach.html#framework">See the whole pathway</a></p></div>'
+                    '<div><h2>How to take part</h2><p>Families can contact us directly. Clinics, schools and other organizations can make a referral. Staff can speak with you in Somali or English.</p>'
+                    '<p><a class="btn btn-navy" href="contact.html#programs">Send a program inquiry</a></p></div>') % who
         return ('<div><h2>Who this is for</h2><p>%s</p></div><div><h2>Where this sits on the pathway</h2><ul class="checks">%s</ul>'
                 '<p style="margin-top:1.25rem"><a class="more" href="approach.html#framework">See the whole pathway</a></p></div>'
                 '<div><h2>How to take part</h2><p>Families and students can contact us directly. Schools and organizations can make a referral. Staff can speak with you in Somali or English.</p>'
