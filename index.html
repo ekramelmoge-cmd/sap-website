@@ -162,7 +162,8 @@
     .footer-bottom{border-top:1px solid rgba(255,255,255,0.06);padding:22px 48px;display:flex;align-items:center;justify-content:space-between}
     .footer-copy{font-size:12px;color:rgba(255,255,255,0.22)}
     @media(max-width:768px){.top-bar{display:none}nav{padding:0 20px}.nav-links,.nav-ctas{display:none}.hero-content{padding:60px 24px 100px}.hero h1{font-size:40px}.hero-stats{grid-template-columns:repeat(2,1fr);padding:20px 24px}.quick-links{grid-template-columns:1fr 1fr}.mission{grid-template-columns:1fr;padding:50px 24px;gap:40px}.programs{padding:50px 24px}.programs-grid{grid-template-columns:1fr}.impact{padding:50px 24px}.impact-inner{grid-template-columns:1fr;gap:40px}.action-split{grid-template-columns:1fr}.action-panel{padding:50px 28px}.newsletter{flex-direction:column;padding:40px 24px}.newsletter-form{width:100%;max-width:100%}.donate{padding:50px 24px}.donate-inner{grid-template-columns:1fr;gap:40px}.footer-top{grid-template-columns:1fr 1fr;padding:40px 24px;gap:28px}.footer-bottom{flex-direction:column;gap:10px;text-align:center;padding:20px 24px}}
-  </style>
+  @media(max-width:900px){nav{height:auto;min-height:72px;flex-wrap:wrap;padding:12px 20px}.nav-links{display:flex;flex-wrap:wrap;width:100%;gap:0}.nav-item>a{padding:8px;font-size:13px}.dropdown{display:none}.hero{min-height:0}.hero-content{padding:48px 24px}.hero-stats{position:static}}
+</style>
 </head>
 <body>
 <div class="top-bar">
@@ -366,10 +367,7 @@
     <h3>Stay Connected with SAP</h3>
     <p>Get updates on our programs, community events, and impact stories.</p>
   </div>
-  <div class="newsletter-form">
-    <input type="email" placeholder="Your email address">
-    <button>Subscribe</button>
-  </div>
+  <div class="newsletter-form"><a class="btn-navy" href="mailto:ekram@sap-mn.org?subject=SAP%20newsletter%20inquiry">Email us for updates</a></div>
 </div>
 <div class="donate" id="donate">
   <div class="donate-inner">
@@ -379,18 +377,12 @@
       <p>Every contribution directly funds culturally responsive programs, youth mentorship, and family advocacy for Somali Americans in Minnesota.</p>
       <ul class="donate-bullets">
         <li>Tax-deductible under IRS 501(c)(3)</li>
-        <li>100% goes directly to community programs</li>
-        <li>Annual impact reports sent to all donors</li>
+        
+        
       </ul>
     </div>
     <div>
-      <div class="donate-tiers">
-        <div class="tier active"><div class="tier-amount">$25</div><div class="tier-desc">Educational materials for one youth workshop</div></div>
-        <div class="tier"><div class="tier-amount">$50</div><div class="tier-desc">A mentorship session for a Somali American student</div></div>
-        <div class="tier"><div class="tier-amount">$100</div><div class="tier-desc">Family advocacy and social navigation services</div></div>
-        <div class="tier"><div class="tier-amount">Other</div><div class="tier-desc">Every gift strengthens our mission</div></div>
-      </div>
-      <button class="donate-btn">Donate Now — Make an Impact</button>
+      <p>Online giving is not yet available. Contact SAP for donation information.</p><a class="donate-btn" href="mailto:ekram@sap-mn.org?subject=Donation%20inquiry">Contact SAP about giving</a>
     </div>
   </div>
 </div>
