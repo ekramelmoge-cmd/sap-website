@@ -74,6 +74,8 @@ PARTNER_SECTORS = [
 
 
 def note(text):
+    if not REVIEW:
+        return ""
     return '<span class="note">Review: %s</span>' % text
 
 
