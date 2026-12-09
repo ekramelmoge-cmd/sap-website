@@ -1,9 +1,30 @@
 {
   "cleanUrls": false,
   "redirects": [
-    { "source": "/programs.html", "destination": "/work.html", "permanent": true },
-    { "source": "/team.html", "destination": "/about.html", "permanent": false },
-    { "source": "/about-leadership.html", "destination": "/about.html", "permanent": false },
-    { "source": "/support.html", "destination": "/contact-programs.html", "permanent": true }
+    {
+      "source": "/programs.html",
+      "destination": "/work.html",
+      "permanent": true
+    },
+    {
+      "source": "/team.html",
+      "destination": "/about.html",
+      "permanent": false
+    },
+    {
+      "source": "/about-leadership.html",
+      "destination": "/about.html",
+      "permanent": false
+    },
+    {
+      "source": "/support.html",
+      "destination": "/contact-programs.html",
+      "permanent": true
+    },
+    {
+      "source": "/about-board.html",
+      "destination": "/about.html",
+      "permanent": false
+    }
   ]
 }

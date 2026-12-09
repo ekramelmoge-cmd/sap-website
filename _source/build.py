@@ -23,7 +23,7 @@ FONT_CSS = ('@font-face{font-family:"Archivo Variable";font-style:normal;font-di
 FONTS = ""
 
 NAV = [
-    ("about", "About us", [("Who we are", "who-we-are"), ("Mission and vision", "mission"), ("Board of directors", "board"), ("Organizational values", "values")]),
+    ("about", "About us", [("Who we are", "who-we-are"), ("Mission and vision", "mission"), ("Organizational values", "values")]),
     ("approach", "Our approach", [("Cradle-to-career framework", "framework"), ("Systems change", "systems-change"), ("Community engagement", "community-engagement"), ("Collaborative partnerships", "partnerships"), ("Equity and economic mobility", "equity")]),
     ("work", "Our work", [("Education and student success", "education"), ("College and career readiness", "college-career"), ("Workforce development", "workforce"), ("Entrepreneurship", "entrepreneurship"), ("Youth and family wellbeing", "wellbeing"), ("Community and economic development", "community-development")]),
     ("research", "Research & impact", [("Research and publications", "publications"), ("Community data", "community-data"), ("Impact reports", "impact-reports"), ("Community stories", "stories"), ("Resources and insights", "resources")]),
