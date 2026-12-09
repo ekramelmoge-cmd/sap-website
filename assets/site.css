@@ -139,6 +139,9 @@ ul, ol { padding-left: 1.2em; }
 .photo-light { background: #dde2ea; color: #37435c; }
 .photo-light::before { background: repeating-linear-gradient(135deg, transparent 0 22px, rgba(18,38,75,0.06) 22px 23px); }
 .photo-light figcaption b { color: var(--gold-ink); }
+.panel { align-items: center; justify-content: center; }
+.panel svg { position: relative; width: min(42%, 13rem); height: auto; opacity: 0.2; }
+.photo-light.panel svg { opacity: 0.28; }
 figure { margin: 0; }
 .tall { min-height: clamp(20rem, 42vw, 34rem); }
 .wide { aspect-ratio: 16 / 9; min-height: 0; }

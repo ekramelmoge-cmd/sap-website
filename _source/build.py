@@ -23,7 +23,7 @@ FONT_CSS = ('@font-face{font-family:"Archivo Variable";font-style:normal;font-di
 FONTS = ""
 
 NAV = [
-    ("about", "About us", [("Who we are", "who-we-are"), ("Mission and vision", "mission"), ("Our leadership", "leadership"), ("Board of directors", "board"), ("Organizational values", "values")]),
+    ("about", "About us", [("Who we are", "who-we-are"), ("Mission and vision", "mission"), ("Board of directors", "board"), ("Organizational values", "values")]),
     ("approach", "Our approach", [("Cradle-to-career framework", "framework"), ("Systems change", "systems-change"), ("Community engagement", "community-engagement"), ("Collaborative partnerships", "partnerships"), ("Equity and economic mobility", "equity")]),
     ("work", "Our work", [("Education and student success", "education"), ("College and career readiness", "college-career"), ("Workforce development", "workforce"), ("Entrepreneurship", "entrepreneurship"), ("Youth and family wellbeing", "wellbeing"), ("Community and economic development", "community-development")]),
     ("research", "Research & impact", [("Research and publications", "publications"), ("Community data", "community-data"), ("Impact reports", "impact-reports"), ("Community stories", "stories"), ("Resources and insights", "resources")]),
@@ -80,6 +80,9 @@ def note(text):
 
 
 def photo(caption, cls=""):
+    if not REVIEW:
+        light = "photo-light" in cls
+        return '<div class="photo panel %s" aria-hidden="true"><svg viewBox="0 0 64 64">%s</svg></div>' % (cls, mark("#12264b" if light else "#fff", "#c9982e"))
     return ('<figure class="photo %s"><figcaption><b>Photograph to be supplied by SAP</b>%s</figcaption></figure>' % (cls, caption))
 
 
@@ -660,6 +663,8 @@ def build():
     css_inline = FONT_CSS % tuple(b64) + css
     (OUT / "assets/site.js").write_text(js)
     for name, text in DATA.items():
+        if name == "publications.js" and not REVIEW:
+            text = text[:text.index("window.SAP_PUBLICATIONS")] + "window.SAP_PUBLICATIONS = [];\n"
         (OUT / "data" / name).write_text(text)
     (OUT / "assets/favicon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -4 76 76"><rect x="-6" y="-4" width="76" height="76" fill="#12264b"/>%s</svg>' % mark("#fff", "#c9982e"))
     (OUT / "publications/README.txt").write_text("Put publication PDFs here and reference them from data/publications.js.\n")
