@@ -100,7 +100,7 @@ ul, ol { padding-left: 1.2em; }
 .nav > ul { list-style: none; margin: 0; padding: 0; display: flex; align-items: center; gap: 0.15rem; }
 .nav li { position: relative; }
 .nav-btn, .nav-link {
-  font-family: var(--ui); font-size: 0.95rem; font-weight: 600; color: var(--navy); background: none; border: 0;
+  font-family: var(--ui); font-size: 1rem; font-weight: 600; color: var(--navy); background: none; border: 0;
   padding: 0.7rem 0.55rem; white-space: nowrap; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; border-radius: 2px;
 }
 .nav-btn::after { content: ""; width: 0.42rem; height: 0.42rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); }
@@ -117,7 +117,7 @@ ul, ol { padding-left: 1.2em; }
 .nav-panel a:hover { background: var(--stone); }
 .nav-panel .overview a { font-weight: 700; color: var(--navy); border-bottom: 1px solid var(--line); margin-bottom: 0.3rem; padding-bottom: 0.7rem; }
 .nav .btn { min-height: 2.6rem; padding: 0.5rem 1.1rem; margin-left: 0.6rem; }
-@media (max-width: 76rem) {
+@media (max-width: 56rem) {
   .nav-toggle { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--ui); font-weight: 700; font-size: 1rem; color: var(--navy); background: none; border: 2px solid var(--navy); padding: 0.55rem 0.9rem; border-radius: 2px; cursor: pointer; }
   .nav { display: none; position: absolute; left: 0; right: 0; top: 100%; background: #fff; border-bottom: 1px solid var(--line); max-height: calc(100vh - 5rem); overflow: auto; padding: 0.5rem var(--gutter) 1.5rem; }
   .nav.is-open { display: block; }
@@ -295,6 +295,8 @@ address { font-style: normal; }
 .site-footer { background: var(--navy-deep); color: #c9d1e1; font-family: var(--ui); font-size: 0.95rem; line-height: 1.55; padding-top: clamp(3rem, 6vw, 5rem); }
 .site-footer a { color: #fff; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; text-decoration-color: var(--gold); }
+.foot-links { border-top: 1px solid rgba(255,255,255,0.18); padding-block: 1.75rem; }
+.foot-links ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.75rem 2.25rem; font-weight: 650; }
 .site-footer h2 { font-size: 1rem; color: var(--gold); font-weight: 700; letter-spacing: 0; margin-bottom: 0.8rem; font-stretch: 100%; }
 .foot-top { display: grid; gap: 2.5rem; padding-bottom: 3rem; }
 @media (min-width: 60rem) { .foot-top { grid-template-columns: 4fr 5fr; } }

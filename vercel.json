@@ -12,19 +12,189 @@
       "permanent": false
     },
     {
+      "source": "/support.html",
+      "destination": "/contact.html",
+      "permanent": true
+    },
+    {
       "source": "/about-leadership.html",
       "destination": "/about.html",
       "permanent": false
     },
     {
-      "source": "/support.html",
-      "destination": "/contact-programs.html",
-      "permanent": true
-    },
-    {
       "source": "/about-board.html",
       "destination": "/about.html",
       "permanent": false
+    },
+    {
+      "source": "/about-mission.html",
+      "destination": "/about.html#mission",
+      "permanent": true
+    },
+    {
+      "source": "/about-values.html",
+      "destination": "/about.html#values",
+      "permanent": true
+    },
+    {
+      "source": "/about-who-we-are.html",
+      "destination": "/about.html#who-we-are",
+      "permanent": true
+    },
+    {
+      "source": "/approach.html",
+      "destination": "/about.html#approach",
+      "permanent": true
+    },
+    {
+      "source": "/approach-community-engagement.html",
+      "destination": "/about.html#approach",
+      "permanent": true
+    },
+    {
+      "source": "/approach-equity.html",
+      "destination": "/about.html#approach",
+      "permanent": true
+    },
+    {
+      "source": "/approach-framework.html",
+      "destination": "/about.html#approach",
+      "permanent": true
+    },
+    {
+      "source": "/approach-partnerships.html",
+      "destination": "/about.html#approach",
+      "permanent": true
+    },
+    {
+      "source": "/approach-systems-change.html",
+      "destination": "/about.html#approach",
+      "permanent": true
+    },
+    {
+      "source": "/contact-general.html",
+      "destination": "/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact-partnership-opportunities.html",
+      "destination": "/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact-programs.html",
+      "destination": "/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/get-involved-become-a-partner.html",
+      "destination": "/get-involved.html#partner",
+      "permanent": true
+    },
+    {
+      "source": "/get-involved-donate.html",
+      "destination": "/get-involved.html#donate",
+      "permanent": true
+    },
+    {
+      "source": "/get-involved-support.html",
+      "destination": "/get-involved.html",
+      "permanent": true
+    },
+    {
+      "source": "/get-involved-volunteer.html",
+      "destination": "/get-involved.html#volunteer",
+      "permanent": true
+    },
+    {
+      "source": "/partners.html",
+      "destination": "/get-involved.html#partner",
+      "permanent": true
+    },
+    {
+      "source": "/partners-community-organizations.html",
+      "destination": "/get-involved.html#partner",
+      "permanent": true
+    },
+    {
+      "source": "/partners-education-partners.html",
+      "destination": "/get-involved.html#partner",
+      "permanent": true
+    },
+    {
+      "source": "/partners-employers.html",
+      "destination": "/get-involved.html#partner",
+      "permanent": true
+    },
+    {
+      "source": "/partners-government.html",
+      "destination": "/get-involved.html#partner",
+      "permanent": true
+    },
+    {
+      "source": "/partners-philanthropy.html",
+      "destination": "/get-involved.html#partner",
+      "permanent": true
+    },
+    {
+      "source": "/research-community-data.html",
+      "destination": "/research.html#community-data",
+      "permanent": true
+    },
+    {
+      "source": "/research-impact-reports.html",
+      "destination": "/research.html#impact",
+      "permanent": true
+    },
+    {
+      "source": "/research-publications.html",
+      "destination": "/research.html#publications",
+      "permanent": true
+    },
+    {
+      "source": "/research-resources.html",
+      "destination": "/research.html",
+      "permanent": true
+    },
+    {
+      "source": "/research-stories.html",
+      "destination": "/research.html",
+      "permanent": true
+    },
+    {
+      "source": "/work-college-career.html",
+      "destination": "/work.html#college-career",
+      "permanent": true
+    },
+    {
+      "source": "/work-community-development.html",
+      "destination": "/work.html#community-development",
+      "permanent": true
+    },
+    {
+      "source": "/work-education.html",
+      "destination": "/work.html#education",
+      "permanent": true
+    },
+    {
+      "source": "/work-entrepreneurship.html",
+      "destination": "/work.html#entrepreneurship",
+      "permanent": true
+    },
+    {
+      "source": "/work-public-health.html",
+      "destination": "/public-health.html",
+      "permanent": true
+    },
+    {
+      "source": "/work-wellbeing.html",
+      "destination": "/work.html#wellbeing",
+      "permanent": true
+    },
+    {
+      "source": "/work-workforce.html",
+      "destination": "/work.html#workforce",
+      "permanent": true
     }
   ]
 }
