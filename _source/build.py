@@ -135,16 +135,13 @@ def subnav(slug):
 def home():
     work_rows = "".join('<li><h3><a href="work.html#%s">%s</a></h3><p>%s</p></li>' % (a, t, d) for a, t, d, _, _ in WORK)
     return """
-<section class="hero on-navy"><div class="wrap hero-grid">
-  <div class="hero-copy">
-    <h1><span>Building pathways.</span><span>Transforming systems.</span><span>Advancing communities.</span></h1>
-    <p class="lede">Somali American Partnership works alongside communities, educational institutions, employers, and public systems to create equitable pathways from cradle to career and advance long-term economic mobility for children and families.</p>
-    <div class="actions"><a class="btn btn-gold" href="work.html">Explore our work</a><a class="btn btn-line" href="about.html#approach">Discover our approach</a><a class="more" href="get-involved.html#partner">Partner with us</a></div>
-  </div>
-  """ + photo("Hero image. A real moment from SAP's work in Minneapolis or Saint Paul: students, families or staff, photographed with consent. Portrait orientation.", "tall") + """
+<section class="hero on-navy"><div class="wrap">
+  <h1>Building pathways. Transforming systems. Advancing communities.</h1>
+  <p class="lede">Somali American Partnership works alongside communities, educational institutions, employers, and public systems to create equitable pathways from cradle to career and advance long-term economic mobility for children and families.</p>
+  <div class="actions"><a class="btn btn-gold" href="work.html">Explore our work</a><a class="btn btn-line" href="about.html#approach">Discover our approach</a><a class="more" href="get-involved.html#partner">Partner with us</a></div>
 </div></section>
 
-<section class="band after-hero"><div class="wrap split">
+<section class="band"><div class="wrap split">
   <div><h2>One organization, the whole path from a child's first years to a family's economic footing.</h2></div>
   <div>
     <p class="lede">Somali American Partnership (SAP) is a community-based 501(c)(3) nonprofit serving children, youth, individuals and families across Minneapolis, Saint Paul and the surrounding Twin Cities metropolitan area.</p>
