@@ -59,7 +59,7 @@ WORK = [
     ("wellbeing", "Youth and family wellbeing", "Young people do well when they belong somewhere and their families are involved. This area covers youth development, wellness and family engagement.",
      ["Youth development and leadership", "Wellness activities for young people", "Family and community engagement"],
      "Families at an SAP community event."),
-    ("public-health", "Public health", "Health shapes what is possible in school and at work. We help families find care, understand their options and stay well, in Somali and English.",
+    ("public-health", "Public health", "Trusted health information for Somali American families, and a clear path to care. Our first focus is the opioid crisis facing young people.",
      ["Culturally responsive health navigation: help finding care and wellness resources", "Health education for families, in Somali and English", "Connections to clinics and public health programs"],
      "SAP staff with a family at a health education session or resource event."),
     ("community-development", "Community and economic development", "Housing knowledge, financial education and community research that strengthen the conditions families live in.",
@@ -495,6 +495,70 @@ PARTNER_WAYS = {
 }
 
 
+NALOXONE = "https://www.health.state.mn.us/communities/overdose/harmreduce/naloxone.html"
+MDH_OVERDOSE = "https://www.health.mn.gov/communities/opioids/basics/overdose.html"
+GOOD_SAM = "https://www.revisor.mn.gov/statutes/cite/604A.05"
+
+
+def public_health():
+    return (
+        '<div class="split"><div><h2>What we do</h2></div><div>'
+        '<p class="lede">We give families clear health information they can trust, in Somali and English, and we connect them to the clinics and public health services that already exist.</p>'
+        '<p>SAP does not provide medical care or addiction treatment. Our role is to make sure families know what is happening, know what to do, and can reach the people who treat it.</p>'
+        '</div></div>'
+
+        '<div class="cols">'
+        '<div><h2>Young people and the opioid crisis</h2>'
+        '<p>Fentanyl has reached young people in our community. Parents often learn about it too late, and stigma keeps families from asking for help. We help families understand what is happening and what to do about it.</p>'
+        '<ul class="checks">'
+        '<li>What fentanyl is, and why pills bought outside a pharmacy are dangerous</li>'
+        '<li>Warning signs of drug use and of an overdose</li>'
+        '<li>How to talk with young people about drugs</li>'
+        '<li>Where to get naloxone, and how to use it</li>'
+        '<li>Where to find treatment and recovery support</li>'
+        '</ul></div>'
+        '<div><h2>Adult health and staying connected to care</h2>'
+        '<p>Many adults go without regular care until a problem becomes serious. We share practical health information and connect people to clinics and public health programs, so that care continues.</p>'
+        '<ul class="checks">'
+        '<li>Health information sessions in Somali and English</li>'
+        '<li>Help finding a clinic and keeping regular appointments</li>'
+        '<li>Connections to county and state public health programs</li>'
+        '</ul></div>'
+        '</div>'
+
+        '<aside class="alert" aria-labelledby="od-title"><h2 id="od-title">If someone may be overdosing</h2>'
+        '<p>Signs include very small pupils, trouble breathing, and not waking up.</p>'
+        '<ol>'
+        '<li><b>Call 911.</b></li>'
+        '<li><b>Give naloxone</b> if you have it.</li>'
+        '<li><b>Give rescue breaths</b> and stay with the person until help arrives.</li>'
+        '</ol>'
+        '<p>Minnesota\'s <a href="%s">Good Samaritan law</a> gives legal protection to a person who calls for help for someone who is overdosing. '
+        'For step-by-step naloxone help, call Minnesota Poison Control at <a href="tel:+18002221222">1-800-222-1222</a>, any time. '
+        'Steps from the <a href="%s">Minnesota Department of Health</a>.</p>'
+        '</aside>'
+
+        '<div><h2>How we work</h2><div class="cols">'
+        '<div><h3>In Somali and English</h3><p>Information is shared in the language families use at home, by people they know.</p></div>'
+        '<div><h3>With imams, elders and parents</h3><p>Stigma stops more families than missing facts. Faith and community leaders help make it safe to talk about addiction and to ask for help.</p></div>'
+        '<div><h3>Through schools and youth programs</h3><p>Our education work already reaches young people and parents, so health information travels the same route.</p></div>'
+        '<div><h3>Referral, not treatment</h3><p>When a family needs care, we connect them to clinics, treatment programs and public health services, and follow up.</p></div>'
+        '</div></div>'
+
+        '<div><h2>Resources you can use now</h2><ul class="contact-list">'
+        '<li><b>Emergency</b>Call <a href="tel:911">911</a></li>'
+        '<li><b>Find naloxone near you</b><a href="%s">Minnesota Department of Health naloxone page and Naloxone Finder</a></li>'
+        '<li><b>Find treatment in Minnesota</b><a href="https://fasttrackermn.org/">Fast-Tracker</a>, the state\'s searchable list of mental health and substance use treatment</li>'
+        '<li><b>Treatment referral helpline</b>SAMHSA National Helpline, free and confidential, 24 hours: <a href="tel:+18006624357">1-800-662-4357</a></li>'
+        '<li><b>Naloxone help by phone</b>Minnesota Poison Control, 24 hours: <a href="tel:+18002221222">1-800-222-1222</a></li>'
+        '</ul></div>'
+
+        '<div><h2>Bring a session to your community</h2>'
+        '<p>Mosques, schools, parent groups and community organizations can ask us to hold a family information session. Families can also contact us directly. Staff can speak with you in Somali or English.</p>'
+        '<p><a class="btn btn-navy" href="contact.html#programs">Request a session or ask a question</a></p></div>'
+    ) % (GOOD_SAM, MDH_OVERDOSE, NALOXONE)
+
+
 def extra(slug, anchor):
     if slug == "work":
         who, stages = WORK_FOR[anchor]
@@ -551,6 +615,10 @@ def hub(slug, label, subs):
 
 
 def subpage(slug, label, t, anchor, source):
+    if (slug, anchor) == ("work", "public-health"):
+        crumb = '<a href="%s.html">%s</a> / %s' % (slug, label, t)
+        return (page_head(t, LEDES[(slug, anchor)], crumb) + sibling_nav(slug, anchor)
+                + '<div class="wrap"><div class="sub sub-wide">' + public_health() + "</div></div>")
     if (slug, anchor) == ("approach", "framework"):
         inner = '<div><p class="lede">The framework gives families, staff and partners a common map: where a young person is now, what comes next, and who is responsible for the handoff.</p></div><div>' + pathway() + "</div>"
     else:
