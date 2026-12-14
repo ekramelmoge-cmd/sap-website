@@ -154,7 +154,6 @@ figure { margin: 0; }
 /* Hero */
 .hero { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
 .hero h1 { font-size: clamp(1.75rem, 2.4vw, 2.15rem); font-weight: 750; font-stretch: 94%; line-height: 1.15; letter-spacing: -0.01em; max-width: none; text-wrap: balance; }
-@media (min-width: 64rem) { .hero h1 { white-space: nowrap; } }
 .hero .lede { color: #dfe5f0; margin-top: 1.25rem; max-width: 40em; }
 
 /* Page header for inner pages */
@@ -338,3 +337,20 @@ address { font-style: normal; }
 .areas p { margin: 0; }
 .areas .includes { font-family: var(--ui); font-size: 0.95rem; color: var(--muted); margin-top: 0.6rem; }
 [hidden] { display: none !important; }
+
+/* Woven pattern */
+:root { --weave: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2248%22%20height%3D%2244%22%20viewBox%3D%220%200%2048%2044%22%3E%3Crect%20width%3D%2248%22%20height%3D%2244%22%20fill%3D%22%230b1a36%22/%3E%3Crect%20y%3D%220%22%20width%3D%2248%22%20height%3D%224%22%20fill%3D%22%23c9982e%22/%3E%3Crect%20y%3D%226%22%20width%3D%2248%22%20height%3D%222%22%20fill%3D%22%23f3e7c9%22/%3E%3Cpolygon%20points%3D%220%2C34%2012%2C10%2024%2C34%22%20fill%3D%22%23c9982e%22/%3E%3Cpolygon%20points%3D%2224%2C34%2036%2C10%2048%2C34%22%20fill%3D%22%23c9982e%22/%3E%3Cpolygon%20points%3D%2212%2C10%2024%2C34%2036%2C10%22%20fill%3D%22%2324407a%22/%3E%3Cpolygon%20points%3D%2212%2C22%2016%2C27%2012%2C32%208%2C27%22%20fill%3D%22%230b1a36%22/%3E%3Cpolygon%20points%3D%2236%2C22%2040%2C27%2036%2C32%2032%2C27%22%20fill%3D%22%230b1a36%22/%3E%3Cpolygon%20points%3D%2224%2C13%2027%2C17%2024%2C21%2021%2C17%22%20fill%3D%22%23f3e7c9%22/%3E%3Crect%20y%3D%2236%22%20width%3D%2248%22%20height%3D%222%22%20fill%3D%22%23f3e7c9%22/%3E%3Crect%20y%3D%2240%22%20width%3D%2248%22%20height%3D%224%22%20fill%3D%22%23c9982e%22/%3E%3C/svg%3E'); --lattice: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2236%22%20height%3D%2236%22%20viewBox%3D%220%200%2036%2036%22%3E%3Cpath%20d%3D%22M0%2018L18%200L36%2018L18%2036Z%22%20fill%3D%22none%22%20stroke%3D%22%23ffffff%22%20stroke-opacity%3D%220.07%22%20stroke-width%3D%221.2%22/%3E%3Ccircle%20cx%3D%2218%22%20cy%3D%2218%22%20r%3D%221.6%22%20fill%3D%22%23c9982e%22%20fill-opacity%3D%220.35%22/%3E%3C/svg%3E'); }
+.weave { height: 44px; background: var(--weave) repeat-x left center; }
+.weave-thin { height: 22px; background: var(--weave) repeat-x left center / 24px 22px; }
+.hero, .page-head { background-color: var(--navy); background-image: var(--lattice); }
+.hero { padding: 0; text-align: center; }
+.hero-inner { padding-block: clamp(4rem, 9vw, 7rem); }
+.hero h1 { font-size: clamp(2.1rem, 4vw, 3.1rem); font-weight: 750; white-space: normal; text-wrap: balance; }
+.hero .tagline { font-family: var(--ui); font-weight: 600; font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: var(--gold); margin: 1rem auto 0; max-width: none; letter-spacing: 0.01em; }
+.hero .lede { margin: 1.5rem auto 0; max-width: 34em; }
+.hero .actions { justify-content: center; }
+.page-head { padding-bottom: 0; }
+.page-head .wrap { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+.site-footer { padding-top: 0; }
+.site-footer > .weave-thin { margin-bottom: clamp(3rem, 6vw, 4.5rem); }
+/* end woven pattern */

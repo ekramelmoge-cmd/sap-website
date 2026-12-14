@@ -119,7 +119,7 @@ def field(form, name, label, kind="text", required=True, hint="", options=None, 
 
 def page_head(title, lede, crumb):
     return ('<section class="page-head on-navy"><div class="wrap"><p class="crumbs"><a href="index.html">Home</a> / %s</p>'
-            '<h1>%s</h1><p class="lede">%s</p></div></section>') % (crumb, title, lede)
+            '<h1>%s</h1><p class="lede">%s</p></div><div class="weave-thin" aria-hidden="true"></div></section>') % (crumb, title, lede)
 
 
 def subnav(slug):
@@ -139,14 +139,18 @@ DEED_URL = "https://mn.gov/deed/newscenter/publications/trends/march-2026/somali
 def home():
     work_rows = "".join('<li><h3><a href="work.html#%s">%s</a></h3><p>%s</p></li>' % (a, t, d) for a, t, d, _, _ in WORK)
     return """
-<section class="hero on-navy"><div class="wrap">
-  <h1>Building pathways. Transforming systems. Advancing communities.</h1>
-  <p class="lede">Somali American Partnership works alongside communities, educational institutions, employers, and public systems to create equitable pathways from cradle to career and advance long-term economic mobility for children and families.</p>
-  <div class="actions"><a class="btn btn-gold" href="work.html">Explore our work</a><a class="btn btn-line" href="about.html#approach">Discover our approach</a><a class="more" href="get-involved.html#partner">Partner with us</a></div>
-</div></section>
+<section class="hero on-navy">
+  <div class="wrap hero-inner">
+    <h1>Somali American Partnership</h1>
+    <p class="tagline">Building pathways. Transforming systems. Advancing communities.</p>
+    <p class="lede">From a child's first years to a family's economic footing, we work alongside Somali American families and the schools, employers and public systems that shape their lives.</p>
+    <div class="actions"><a class="btn btn-gold" href="work.html">Explore our work</a><a class="btn btn-line" href="get-involved.html#partner">Partner with us</a></div>
+  </div>
+  <div class="weave" aria-hidden="true"></div>
+</section>
 
 <section class="band intro"><div class="wrap">
-  <p class="statement">Somali American Partnership is a community-based nonprofit in Minneapolis. We work with Somali American families from a child's first years to a family's economic footing, and with the schools, employers and agencies that shape each step.</p>
+  <p class="statement">SAP is a community-based 501(c)(3) nonprofit in Minneapolis, serving Somali American children, youth and families across Minneapolis, Saint Paul and the Twin Cities.</p>
   <p class="intro-more">We remove barriers, open opportunities and build research that shows what is working. <a class="more" href="about.html">About SAP</a></p>
 </div></section>
 
@@ -418,7 +422,7 @@ def header(current):
 
 def footer():
     links = "".join('<li><a href="%s.html">%s</a></li>' % (s_, l) for s_, l, _ in NAV)
-    return ('<footer class="site-footer"><div class="wrap"><div class="foot-top"><div>%s'
+    return ('<footer class="site-footer"><div class="weave-thin" aria-hidden="true"></div><div class="wrap"><div class="foot-top"><div>%s'
             '<address>2833 13th Ave S, Suite 225<br>Minneapolis, MN 55407<br><a href="tel:+16122233343">%s</a><br><a href="mailto:%s">%s</a></address>%s</div>'
             '<div><h2>Newsletter</h2><p style="margin-bottom:1rem">Research releases, program news and events, sent by email.</p>'
             '<form data-form="newsletter" data-subject="Newsletter subscription"><div><label for="news-email">Email address</label>'
