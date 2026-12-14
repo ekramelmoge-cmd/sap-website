@@ -388,7 +388,7 @@ LEDE_PH = [w for w in WORK if w[0] == "public-health"][0][2]
 def all_pages():
     return [
         ("index", "index", "Somali American Partnerships | Cradle-to-career pathways in the Twin Cities",
-         "Somali American Partnerships works with families, schools, employers and public systems to build equitable pathways from cradle to career across Minneapolis and Saint Paul.", home()),
+         "Somali American Partnerships is a Minneapolis nonprofit working with Somali American families on education, economic opportunity and public health, from early childhood to career, across the Twin Cities.", home()),
         ("about", "about", "About us | %s" % ORG, "Who we are, our mission and vision, our cradle-to-career approach and our values.", about_page()),
         ("work", "work", "Our work | %s" % ORG, "Six connected areas of education and economic work, from early childhood to economic mobility.", work_page()),
         ("public-health", "public-health", "Public health | %s" % ORG, LEDE_PH, public_health_page()),
