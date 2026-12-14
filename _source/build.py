@@ -403,9 +403,13 @@ def _star(cx, cy, R, r):
 
 
 def mark(a="var(--a)", g="var(--b)"):
-    """The SAP mark: five people joined at the centre form a star."""
-    heads = "".join('<circle cx="%.2f" cy="%.2f" r="5" fill="%s"/>' % (32 + 27 * math.sin(i * 2 * math.pi / 5), 34 - 27 * math.cos(i * 2 * math.pi / 5), a) for i in range(5))
-    return '<polygon points="%s" fill="%s"/>%s' % (_star(32, 34, 19.5, 9), g, heads)
+    """The SAP mark: one five-pointed star made of two halves, navy and gold, for two partners making one whole."""
+    cx, cy, R, r, gap = 32, 34, 30, 12, 1.6
+    p = [(cx + (R if i % 2 == 0 else r) * math.sin(i * math.pi / 5), cy - (R if i % 2 == 0 else r) * math.cos(i * math.pi / 5)) for i in range(10)]
+    left = [(cx, p[0][1]), p[9], p[8], p[7], p[6], p[5]]
+    right = [(cx, p[0][1]), p[1], p[2], p[3], p[4], p[5]]
+    pts = lambda ps, dx: " ".join("%.2f,%.2f" % (x + dx, y) for x, y in ps)
+    return '<polygon points="%s" fill="%s"/><polygon points="%s" fill="%s"/>' % (pts(left, -gap / 2), a, pts(right, gap / 2), g)
 
 
 def logos(uid):
