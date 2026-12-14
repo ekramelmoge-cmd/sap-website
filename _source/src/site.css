@@ -368,3 +368,18 @@ address { font-style: normal; }
 .closing .lede { margin-inline: auto; }
 .closing .actions { justify-content: center; }
 .band-stone > .wrap > p:last-child, #pathway > .wrap > p:last-child { text-align: center; margin-inline: auto; }
+
+/* Text style measured from hmong.org: uppercase spaced menu, regular-weight titles, italic taglines, #333 text */
+body { color: #333; }
+p, li { color: inherit; }
+.lede { color: #333; font-size: 1.125rem; line-height: 1.6; }
+h2 { font-size: 1.625rem; font-weight: 700; }
+.areas h2, .sub-wide .cols h2 { font-size: 1.3rem; }
+.nav-link { font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.16em; color: #333; padding-inline: 0.75rem; }
+.nav .btn { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; }
+@media (max-width: 56rem) { .nav-link { font-size: 0.9rem; } }
+.hero h1 { font-size: clamp(2rem, 3.4vw, 2.5rem); font-weight: 400; }
+.hero .tagline { font-style: italic; font-weight: 400; font-size: 1.125rem; color: #fff; letter-spacing: 0; }
+.hero .lede, .page-head .lede, .closing .lede { color: #dfe5f0; }
+.page-head h1 { font-size: clamp(2rem, 3.4vw, 2.5rem); font-weight: 400; }
+.hero h1, .page-head h1 { letter-spacing: 0; }
