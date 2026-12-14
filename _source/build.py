@@ -23,6 +23,7 @@ FONTS = ""
 NAV = [
     ("about", "About us", [("Who we are", "who-we-are"), ("Mission and vision", "mission"), ("Our approach", "approach"), ("Values", "values")]),
     ("work", "Our work", None),
+    ("public-health", "Public health", []),
     ("research", "Research", [("Publications", "publications"), ("Community data", "community-data"), ("Impact", "impact")]),
     ("get-involved", "Get involved", [("Partner with us", "partner"), ("Donate", "donate"), ("Volunteer", "volunteer")]),
     ("contact", "Contact", []),
@@ -123,7 +124,7 @@ def page_head(title, lede, crumb):
 def subnav(slug):
     items = [n for n in NAV if n[0] == slug][0][2]
     if items is None:
-        items = [(t, a) for a, t, *_ in WORK]
+        items = [(t, a) for a, t, *_ in WORK if a != "public-health"]
     return ('<nav class="subnav" aria-label="On this page"><div class="wrap"><ul>%s</ul></div></nav>'
             % "".join('<li><a href="%s.html#%s">%s</a></li>' % (slug, a, t) for t, a in items))
 
@@ -135,21 +136,21 @@ DEED_URL = "https://mn.gov/deed/newscenter/publications/trends/march-2026/somali
 
 
 def home():
-    work_rows = "".join('<li><h3><a href="work.html#%s">%s</a></h3><p>%s</p></li>' % (a, t, d) for a, t, d, _, _ in WORK)
+    work_rows = "".join('<li><h3><a href="work.html#%s">%s</a></h3><p>%s</p></li>' % (a, t, d) for a, t, d, _, _ in WORK if a != "public-health")
     return """
 <section class="hero on-navy">
   <div class="wrap hero-inner">
     <h1>Somali American Partnership</h1>
     <p class="tagline">Building pathways. Transforming systems. Advancing communities.</p>
-    <p class="lede">From a child's first years to a family's economic footing, we work alongside Somali American families and the schools, employers and public systems that shape their lives.</p>
-    <div class="actions"><a class="btn btn-gold" href="work.html">Explore our work</a><a class="btn btn-line" href="get-involved.html#partner">Partner with us</a></div>
+    <p class="lede">We work alongside Somali American families on education, economic opportunity and health, from a child's first years to a family's economic footing.</p>
+    <div class="actions"><a class="btn btn-gold" href="work.html">Explore our work</a><a class="btn btn-line" href="public-health.html">Public health</a><a class="btn btn-line" href="get-involved.html#partner">Partner with us</a></div>
   </div>
   <div class="weave" aria-hidden="true"></div>
 </section>
 
 <section class="band intro"><div class="wrap">
   <p class="statement">SAP is a community-based 501(c)(3) nonprofit in Minneapolis, serving Somali American children, youth and families across Minneapolis, Saint Paul and the Twin Cities.</p>
-  <p class="intro-more">We remove barriers, open opportunities and build research that shows what is working. <a class="more" href="about.html">About SAP</a></p>
+  <p class="intro-more">We remove barriers in education, work and health, and build research that shows what is working. <a class="more" href="about.html">About SAP</a></p>
 </div></section>
 
 <section class="band band-stone" id="pathway"><div class="wrap">
@@ -171,9 +172,20 @@ def home():
   <ul class="rows rows-2">""" + work_rows + """</ul>
 </div></section>
 
+<section class="band" id="health"><div class="wrap">
+  <div class="head"><h2>Public health</h2>
+  <p>Trusted health information for Somali American families, in Somali and English, and a clear path to the care that already exists. Our first focus is the opioid crisis facing young people.</p></div>
+  <div class="cols">
+    <div><h3>Young people and the opioid crisis</h3><p>Fentanyl has reached young people in our community. We help parents understand what is happening, recognize the warning signs, talk with their children, carry naloxone and find treatment.</p></div>
+    <div><h3>Adult health and staying connected to care</h3><p>We share practical health information and connect adults to clinics and public health programs, so that care continues before a problem becomes serious.</p></div>
+  </div>
+  <p class="od-note"><b>If someone may be overdosing, call 911.</b> Give naloxone if you have it. <a href="public-health.html#od-title">What to do in an overdose</a></p>
+  <div class="actions" style="justify-content:center"><a class="btn btn-navy" href="public-health.html">Our public health work</a><a class="btn btn-line" href="contact.html">Request a family session</a></div>
+</div></section>
+
 <section class="band band-stone"><div class="wrap">
   <div class="head"><h2>What the data shows</h2>
-  <p>Minnesota's own records describe a community that works hard and stays, but does not yet get a fair return on that effort.</p></div>
+  <p>Public records describe a young community that works hard and stays in Minnesota, but faces wide gaps in education, work and health.</p></div>
   <ol class="facts">
     <li><p>Somali Minnesotans are a young community. Half are <b>21 or younger</b>, against a statewide median age of 38.</p>
       <p class="src">Minnesota State Demographic Center, <a href=\"""" + SDC_URL + """\">The Economic Status of Minnesotans 2026</a></p></li>
@@ -181,6 +193,8 @@ def home():
       <p class="src">Minnesota Department of Employment and Economic Development, <a href=\"""" + DEED_URL + """\">The Experience of Somali Youth in Minnesota</a>, 2026</p></li>
     <li><p>Eight to eleven years after high school, Somali young adults were more likely to be working in Minnesota than white peers. But <b>half</b> worked full-time, against 65% of white peers.</p>
       <p class="src">Same study</p></li>
+    <li><p>Between 2019 and 2023, Somali Minnesotans were <b>at least twice as likely</b> as white Minnesotans to die of an opioid overdose. The true number is likely higher, because Somali deaths are often not recorded as Somali.</p>
+      <p class="src">Sahan Journal analysis of Minnesota death records, <a href="https://sahanjournal.com/health/minnesota-opioid-fentanyl-overdose-deaths-race/">July 2024</a></p></li>
   </ol>
   <p style="margin-top:2rem"><a class="more" href="research.html">More data and research</a></p>
 </div></section>
@@ -216,7 +230,8 @@ def about_page():
             + sec("who-we-are", "Who we are",
                   '<p class="lede">SAP is a 501(c)(3) nonprofit rooted in the Somali American community of Minneapolis and Saint Paul.</p>'
                   '<p>Our staff share language, culture and lived experience with the families we work with, and that trust is the starting point for everything else.</p>'
-                  "<p>We are a cradle-to-career organization. Rather than running separate programs for separate problems, we follow the whole course of a young person's development and work on the points where families most often meet barriers.</p>")
+                  "<p>We are a cradle-to-career organization. Rather than running separate programs for separate problems, we follow the whole course of a young person's development and work on the points where families most often meet barriers.</p>"
+                  '<p>Alongside education and economic opportunity, our <a href="public-health.html">public health</a> department gives families trusted health information and a clear path to care.</p>')
             + sec("mission", "Mission and vision",
                   '<h3>Mission</h3><p class="lede">To remove systemic barriers, expand educational opportunity, strengthen economic mobility and improve long-term outcomes for our communities.</p>'
                   '<h3 style="margin-top:2rem">Vision</h3><p class="lede">A Twin Cities where every child has a clear path from early learning to a career, and every family can build lasting economic security.</p>')
@@ -233,11 +248,11 @@ def about_page():
 
 def work_page():
     rows = ""
-    for a, t, d, items, _ in WORK:
+    for a, t, d, items, _ in [w for w in WORK if w[0] != "public-health"]:
         link = ' <a class="more" href="public-health.html">Read more</a>' if a == "public-health" else ""
         inc = "; ".join([items[0]] + [x[0].lower() + x[1:] for x in items[1:]])
         rows += '<li id="%s"><h2>%s</h2><div><p>%s%s</p><p class="includes">Includes: %s.</p></div></li>' % (a, t, d, link, inc)
-    return (page_head("Our work", "Seven connected areas of work, from a child's first years to a family's economic footing.", "Our work")
+    return (page_head("Our work", "Six connected areas of education and economic work, from a child's first years to a family's economic footing. Our health work has its own department: <a href=\"public-health.html\">Public health</a>.", "Our work")
             + '<div class="wrap"><ul class="areas">' + rows + '</ul>'
             + '<section class="section split" id="take-part"><div><h2>Take part</h2></div><div>'
               '<p>Families and students can contact us directly. Schools and organizations can make a referral. Staff can speak with you in Somali or English.</p>'
@@ -245,7 +260,7 @@ def work_page():
 
 
 def public_health_page():
-    return (page_head("Public health", LEDE_PH, '<a href="work.html">Our work</a> / Public health')
+    return (page_head("Public health", LEDE_PH, "Public health")
             + '<div class="wrap"><div class="sub sub-wide">' + public_health() + "</div></div>")
 
 
@@ -304,7 +319,7 @@ def contact_page():
             + field("contact", "name", "Your name", auto="name") + field("contact", "email", "Email address", "email", hint="your email address", auto="email") + '</div><div class="two">'
             + field("contact", "phone", "Phone number", "tel", required=False, auto="tel")
             + field("contact", "topic", "What is this about?", "select", options=["General question", "A program for me or my family", "Making a referral", "Partnership", "Research or data", "Media"]) + '</div>'
-            + field("contact", "area", "Program area, if any", "select", required=False, options=["Not about a program"] + [w[1] for w in WORK])
+            + field("contact", "area", "Program area, if any", "select", required=False, options=["Not about a program"] + [w[1] for w in WORK if w[0] != "public-health"] + ["Public health"])
             + field("contact", "message", "Your message", "textarea", hint="your message")
             + '<div><button class="btn btn-navy" type="submit">Send message</button></div><p class="form-status" role="status" aria-live="polite"></p></form></section></div>')
 
@@ -381,8 +396,8 @@ def all_pages():
         ("index", "index", "Somali American Partnership | Cradle-to-career pathways in the Twin Cities",
          "Somali American Partnership works with families, schools, employers and public systems to build equitable pathways from cradle to career across Minneapolis and Saint Paul.", home()),
         ("about", "about", "About us | %s" % ORG, "Who we are, our mission and vision, our cradle-to-career approach and our values.", about_page()),
-        ("work", "work", "Our work | %s" % ORG, "Seven connected areas of work, from early childhood to economic mobility.", work_page()),
-        ("public-health", "work", "Public health | %s" % ORG, LEDE_PH, public_health_page()),
+        ("work", "work", "Our work | %s" % ORG, "Six connected areas of education and economic work, from early childhood to economic mobility.", work_page()),
+        ("public-health", "public-health", "Public health | %s" % ORG, LEDE_PH, public_health_page()),
         ("research", "research", "Research | %s" % ORG, "Publications, community data and verified impact from Somali American Partnership.", research_page()),
         ("get-involved", "get-involved", "Get involved | %s" % ORG, "Partner with us, donate or volunteer with Somali American Partnership.", involved_page()),
         ("contact", "contact", "Contact us | %s" % ORG, "Contact Somali American Partnership in Minneapolis about programs, partnerships and research.", contact_page()),
