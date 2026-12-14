@@ -16,10 +16,8 @@ BASE_URL = "https://www.sap-mn.com/"
 ORG = "Somali American Partnership"
 EMAIL = "ekram@sap-mn.org"
 PHONE = "612-223-3343"
-FONT_FILES = {"archivo.woff2": "src/fonts/archivo.woff2",
-              "literata.woff2": "src/fonts/literata.woff2"}
-FONT_CSS = ('@font-face{font-family:"Archivo Variable";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62%% 125%%;src:url(%s) format("woff2")}'
-            '@font-face{font-family:"Literata Variable";font-style:normal;font-display:swap;font-weight:200 900;src:url(%s) format("woff2")}\n')
+FONT_FILES = {"publicsans.woff2": "src/fonts/publicsans.woff2"}
+FONT_CSS = '@font-face{font-family:"Public Sans";font-style:normal;font-display:swap;font-weight:100 900;src:url(%s) format("woff2")}\n'
 FONTS = ""
 
 NAV = [
@@ -474,8 +472,8 @@ def build():
     for name, src in FONT_FILES.items():
         shutil.copy(ROOT / src, OUT / "assets" / name)
     b64 = ["data:font/woff2;base64," + base64.b64encode((ROOT / src).read_bytes()).decode() for src in FONT_FILES.values()]
-    (OUT / "assets/site.css").write_text(FONT_CSS % ("archivo.woff2", "literata.woff2") + css)
-    css_inline = FONT_CSS % tuple(b64) + css
+    (OUT / "assets/site.css").write_text(FONT_CSS % "publicsans.woff2" + css)
+    css_inline = FONT_CSS % b64[0] + css
     (OUT / "assets/site.js").write_text(js)
     for name, text in DATA.items():
         if name == "publications.js" and not REVIEW:
@@ -489,7 +487,7 @@ def build():
     routes = ""
     for slug, top, title, desc, main in PAGES:
         body = fix(header(top)) + '<main id="main">' + main + "</main>" + fix(footer())
-        (OUT / (slug + ".html")).write_text(document(title, desc, body, slug, '<link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/site.css">', scripts, JSONLD if slug == "index" else ""))
+        (OUT / (slug + ".html")).write_text(document(title, desc, body, slug, '<link rel="preload" href="assets/publicsans.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/site.css">', scripts, JSONLD if slug == "index" else ""))
         routes += '<div class="route" id="route-%s" data-top="%s" data-title="%s" hidden>%s</div>' % (slug, top, html.escape(title), main)
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                      + "".join("  <url><loc>%s%s</loc></url>\n" % (BASE_URL, "" if p[0] == "index" else p[0] + ".html") for p in PAGES) + "</urlset>\n")
