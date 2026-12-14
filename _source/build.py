@@ -24,7 +24,7 @@ NAV = [
     ("about", "About us", [("Who we are", "who-we-are"), ("Mission and vision", "mission"), ("Our approach", "approach"), ("Values", "values")]),
     ("work", "Our work", None),
     ("public-health", "Public health", []),
-    ("research", "Research", [("Publications", "publications"), ("Community data", "community-data"), ("Impact", "impact")]),
+    ("research", "Research", []),
     ("get-involved", "Get involved", [("Partner with us", "partner"), ("Donate", "donate"), ("Volunteer", "volunteer")]),
     ("contact", "Contact", []),
 ]
@@ -163,7 +163,7 @@ def home():
 <section class="band" id="impact" data-impact-section hidden><div class="wrap split">
   <div><h2>Our impact</h2>
   <p>Each figure is checked against our records and states the period it covers.</p>
-  <p><a class="more" href="research.html#impact">How we report impact</a></p></div>
+  <p><a class="more" href="research.html">Research and impact reports</a></p></div>
   <dl class="ledger" data-impact></dl>
 </div></section>
 
@@ -196,7 +196,7 @@ def home():
     <li><p>Between 2019 and 2023, Somali Minnesotans were <b>at least twice as likely</b> as white Minnesotans to die of an opioid overdose. The true number is likely higher, because Somali deaths are often not recorded as Somali.</p>
       <p class="src">Sahan Journal analysis of Minnesota death records, <a href="https://sahanjournal.com/health/minnesota-opioid-fentanyl-overdose-deaths-race/">July 2024</a></p></li>
   </ol>
-  <p style="margin-top:2rem"><a class="more" href="research.html">More data and research</a></p>
+  <p style="margin-top:2rem"><a class="more" href="research.html">SAP research: coming soon</a></p>
 </div></section>
 
 <section class="band on-navy closing"><div class="wrap">
@@ -265,22 +265,16 @@ def public_health_page():
 
 
 def research_page():
-    return (page_head("Research", "Research, data and reporting on education, work and economic mobility in Minnesota's Somali American community.", "Research")
-            + subnav("research") + '<div class="wrap">'
-            + '<section class="section" id="publications"><div class="head"><h2>Publications</h2>'
-              '<p>Research reports, policy briefs, community needs assessments and annual impact reports, free to download.</p></div>'
-              '<div class="filters" role="search" aria-label="Filter publications">'
-              '<div><label for="pub-q">Search publications</label><input type="search" id="pub-q" data-pub-q></div>'
-              '<div><label for="pub-type">Type</label><select id="pub-type" data-pub-type><option value="">All types</option></select></div>'
-              '<div><label for="pub-topic">Topic</label><select id="pub-topic" data-pub-topic><option value="">All topics</option></select></div></div>'
-              '<div data-pubs data-empty="The first publications are in preparation. They will be listed here on release."></div></section>'
-            + sec("community-data", "Community data",
-                  '<p>Charts on education, employment and economic conditions, each with its source and date.</p><div data-datasets></div>')
-            + sec("impact", "Impact",
-                  '<p>We publish outcomes only after they have been verified against our records, with the reporting period and a definition of what was counted.</p>'
-                  '<dl class="ledger" data-impact></dl>'
-                  '<p class="empty" data-impact-empty>We are preparing our first verified figures. They will cover students supported, families engaged, educational opportunities expanded, workforce participants supported, community partnerships, and research and community initiatives.</p>')
-            + "</div>")
+    return (page_head("Research", "Coming soon.", "Research")
+            + '<div class="wrap"><section class="soon">'
+              '<h2>Our research is coming soon</h2>'
+              "<p class=\"lede\">SAP is preparing research on education, work and health in Minnesota's Somali American community, shaped with families and partners. The first publications will appear on this page.</p>"
+              '<p>It will include research reports, policy briefs, community needs assessments, community data and an annual impact report, free to read and download.</p>'
+              '<form data-form="newsletter" data-subject="Research updates" class="soon-form">'
+            + field("research", "email", "Email me when the first publication is released", "email", hint="your email address", auto="email")
+            + '<div><button class="btn btn-navy" type="submit">Notify me</button></div><p class="form-status" role="status" aria-live="polite"></p></form>'
+              '<p class="small">Researchers, institutions and funders interested in working with us on community research can <a href="contact.html">contact us</a>.</p>'
+              '</section></div>')
 
 
 def involved_page():
@@ -398,7 +392,7 @@ def all_pages():
         ("about", "about", "About us | %s" % ORG, "Who we are, our mission and vision, our cradle-to-career approach and our values.", about_page()),
         ("work", "work", "Our work | %s" % ORG, "Six connected areas of education and economic work, from early childhood to economic mobility.", work_page()),
         ("public-health", "public-health", "Public health | %s" % ORG, LEDE_PH, public_health_page()),
-        ("research", "research", "Research | %s" % ORG, "Publications, community data and verified impact from Somali American Partnership.", research_page()),
+        ("research", "research", "Research | %s" % ORG, "Research from Somali American Partnership on education, work and health. Coming soon.", research_page()),
         ("get-involved", "get-involved", "Get involved | %s" % ORG, "Partner with us, donate or volunteer with Somali American Partnership.", involved_page()),
         ("contact", "contact", "Contact us | %s" % ORG, "Contact Somali American Partnership in Minneapolis about programs, partnerships and research.", contact_page()),
     ], (lambda h: h)

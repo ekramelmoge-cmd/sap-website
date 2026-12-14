@@ -393,3 +393,11 @@ h2 { font-size: 1.625rem; font-weight: 700; }
 #health .actions { margin-top: 2rem; }
 .hero .actions .btn-line { color: #fff; }
 .page-head .lede a { color: #fff; }
+
+.soon { max-width: 44rem; margin: 0 auto; padding-block: var(--space); text-align: center; }
+.soon h2 { margin-bottom: 1.25rem; }
+.soon p { margin-inline: auto; }
+.soon-form { margin: 2.5rem auto 2rem; text-align: left; display: grid; grid-template-columns: 1fr auto; gap: 0.75rem; align-items: end; max-width: 34rem; }
+.soon-form .form-status { grid-column: 1 / -1; }
+@media (max-width: 30rem) { .soon-form { grid-template-columns: 1fr; } }
+.page-head .crumbs { margin-inline: auto; }
