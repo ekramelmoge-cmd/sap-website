@@ -132,6 +132,10 @@ def subnav(slug):
 
 # ---------------------------------------------------------------- pages
 
+SDC_URL = "https://mn.gov/admin/assets/The%20Economic%20Status%20of%20Minnesotans%202026_tcm36-717691.pdf"
+DEED_URL = "https://mn.gov/deed/newscenter/publications/trends/march-2026/somali.jsp"
+
+
 def home():
     work_rows = "".join('<li><h3><a href="work.html#%s">%s</a></h3><p>%s</p></li>' % (a, t, d) for a, t, d, _, _ in WORK)
     return """
@@ -141,13 +145,9 @@ def home():
   <div class="actions"><a class="btn btn-gold" href="work.html">Explore our work</a><a class="btn btn-line" href="about.html#approach">Discover our approach</a><a class="more" href="get-involved.html#partner">Partner with us</a></div>
 </div></section>
 
-<section class="band"><div class="wrap split">
-  <div><h2>One organization, the whole path from a child's first years to a family's economic footing.</h2></div>
-  <div>
-    <p class="lede">Somali American Partnership (SAP) is a community-based 501(c)(3) nonprofit serving children, youth, individuals and families across Minneapolis, Saint Paul and the surrounding Twin Cities metropolitan area.</p>
-    <p>We work to remove systemic barriers, expand educational opportunity and strengthen economic mobility. That takes more than programs. It takes direct work with families, lasting partnerships with the institutions that shape their lives, and research that shows what is working and what is not.</p>
-    <p><a class="more" href="about.html">About SAP</a></p>
-  </div>
+<section class="band intro"><div class="wrap">
+  <p class="statement">Somali American Partnership is a community-based nonprofit in Minneapolis. We work with Somali American families from a child's first years to a family's economic footing, and with the schools, employers and agencies that shape each step.</p>
+  <p class="intro-more">We remove barriers, open opportunities and build research that shows what is working. <a class="more" href="about.html">About SAP</a></p>
 </div></section>
 
 <section class="band band-stone" id="pathway"><div class="wrap">
@@ -157,28 +157,30 @@ def home():
   <p style="margin-top:2rem"><a class="more" href="about.html#approach">How the framework guides our work</a></p>
 </div></section>
 
-<section class="band" id="impact"><div class="wrap split">
-  <div><h2>Our impact, reported with evidence</h2>
-  <p>We publish outcomes only after they have been verified against our records. Each figure will carry its reporting period and a definition of what was counted.</p>
-  """ + note("the current site shows 1,500+ youth, 450+ families, 120+ workshops and 25+ partners. Confirm these against records, then enter them in data/impact.js.") + """
+<section class="band" id="impact" data-impact-section hidden><div class="wrap split">
+  <div><h2>Our impact</h2>
+  <p>Each figure is checked against our records and states the period it covers.</p>
   <p><a class="more" href="research.html#impact">How we report impact</a></p></div>
   <dl class="ledger" data-impact></dl>
 </div></section>
 
 <section class="band on-navy"><div class="wrap">
   <div class="head"><h2>Our work</h2><p>Our areas of work cover the whole pathway. Families often take part in more than one, and staff coordinate across them.</p></div>
-  <div class="split split-even">
-    """ + photo("An SAP program in session: a workshop, mentoring session or family meeting. Landscape orientation.", "tall") + """
-    <ul class="rows">""" + work_rows + """</ul>
-  </div>
+  <ul class="rows rows-2">""" + work_rows + """</ul>
 </div></section>
 
-<section class="band"><div class="wrap split">
-  <div><h2>Research and insights</h2>
-  <p>Good decisions about our community need good information about it. SAP gathers community knowledge and publishes research, reports and data on education, workforce and economic mobility among Somali American families in Minnesota.</p>
-  <p><a class="btn btn-navy" href="research.html">Visit the research library</a></p></div>
-  <div><h3 style="margin-bottom:1rem">Latest publications</h3>
-  <div data-pubs data-limit="3" data-empty="The first publications are in preparation. They will be listed here on release."></div></div>
+<section class="band band-stone"><div class="wrap">
+  <div class="head"><h2>What the data shows</h2>
+  <p>Minnesota's own records describe a community that works hard and stays, but does not yet get a fair return on that effort.</p></div>
+  <ol class="facts">
+    <li><p>Somali Minnesotans are a young community. Half are <b>21 or younger</b>, against a statewide median age of 38.</p>
+      <p class="src">Minnesota State Demographic Center, <a href=\"""" + SDC_URL + """\">The Economic Status of Minnesotans 2026</a></p></li>
+    <li><p>Of Somali students who left a Minnesota high school between 2006 and 2020, <b>27%</b> went on to complete a college credential. For white students the figure was 42%.</p>
+      <p class="src">Minnesota Department of Employment and Economic Development, <a href=\"""" + DEED_URL + """\">The Experience of Somali Youth in Minnesota</a>, 2026</p></li>
+    <li><p>Eight to eleven years after high school, Somali young adults were more likely to be working in Minnesota than white peers. But <b>half</b> worked full-time, against 65% of white peers.</p>
+      <p class="src">Same study</p></li>
+  </ol>
+  <p style="margin-top:2rem"><a class="more" href="research.html">More data and research</a></p>
 </div></section>
 
 <section class="band on-navy closing"><div class="wrap">
@@ -228,17 +230,16 @@ def about_page():
 
 
 def work_page():
-    out = ""
+    rows = ""
     for a, t, d, items, _ in WORK:
-        more = ('<p style="margin-top:1.5rem"><a class="btn btn-navy" href="public-health.html">Read about our public health work</a></p>'
-                if a == "public-health" else "")
-        out += sec(a, t, '<p class="lede">%s</p><ul class="checks">%s</ul>%s' % (d, "".join("<li>%s</li>" % x for x in items), more))
+        link = ' <a class="more" href="public-health.html">Read more</a>' if a == "public-health" else ""
+        inc = "; ".join([items[0]] + [x[0].lower() + x[1:] for x in items[1:]])
+        rows += '<li id="%s"><h2>%s</h2><div><p>%s%s</p><p class="includes">Includes: %s.</p></div></li>' % (a, t, d, link, inc)
     return (page_head("Our work", "Seven connected areas of work, from a child's first years to a family's economic footing.", "Our work")
-            + subnav("work") + '<div class="wrap">' + out
-            + sec("take-part", "Take part",
-                  '<p>Families and students can contact us directly. Schools and organizations can make a referral. Staff can speak with you in Somali or English.</p>'
-                  '<p><a class="btn btn-navy" href="contact.html">Ask about a program</a></p>')
-            + "</div>")
+            + '<div class="wrap"><ul class="areas">' + rows + '</ul>'
+            + '<section class="section split" id="take-part"><div><h2>Take part</h2></div><div>'
+              '<p>Families and students can contact us directly. Schools and organizations can make a referral. Staff can speak with you in Somali or English.</p>'
+              '<p><a class="btn btn-navy" href="contact.html">Ask about a program</a></p></div></section></div>')
 
 
 def public_health_page():
@@ -260,7 +261,8 @@ def research_page():
                   '<p>Charts on education, employment and economic conditions, each with its source and date.</p><div data-datasets></div>')
             + sec("impact", "Impact",
                   '<p>We publish outcomes only after they have been verified against our records, with the reporting period and a definition of what was counted.</p>'
-                  '<dl class="ledger" data-impact></dl>')
+                  '<dl class="ledger" data-impact></dl>'
+                  '<p class="empty" data-impact-empty>We are preparing our first verified figures. They will cover students supported, families engaged, educational opportunities expanded, workforce participants supported, community partnerships, and research and community initiatives.</p>')
             + "</div>")
 
 
@@ -452,7 +454,7 @@ DATA = {
                      ("Community partnerships", "Organizations with a confirmed, active partnership."),
                      ("Research and community initiatives", "Studies, assessments and initiatives completed or under way.")]) + "\n];\n",
     "publications.js": "/* Research library. Add one entry per publication, newest date first or in any order.\n   type:  Research report | Policy brief | Needs assessment | Impact report | Data brief | Guide\n   file:  path to the PDF in /publications, or a full URL.\n   Delete the sample entry before launch. */\nwindow.SAP_PUBLICATIONS = [\n  { sample: true, title: \"Title of the publication\", type: \"Research report\", topic: \"Postsecondary access\", date: \"2026-01\",\n    summary: \"Two sentences on the question the publication asks and what it found.\", file: \"\", format: \"PDF\" }\n];\n",
-    "community-data.js": "/* Community data charts. Every dataset needs a source.\n   Example: { title: \"...\", summary: \"...\", unit: \"%\", source: \"Minnesota Department of Education, 2025\",\n              rows: [ { label: \"Group A\", value: 62 }, { label: \"Group B\", value: 71 } ] } */\nwindow.SAP_DATASETS = [];\n",
+    "community-data.js": "/* Community data charts. Every dataset needs a source.\n   Example: { title: \"...\", summary: \"...\", unit: \"%\", source: \"Minnesota Department of Education, 2025\",\n              rows: [ { label: \"Group A\", value: 62 }, { label: \"Group B\", value: 71 } ] } */\nwindow.SAP_DATASETS = [\n  { title: \"Completed a college credential\", summary: \"Students who left a Minnesota high school between 2006 and 2020.\", unit: \"%\",\n    source: \"Minnesota Department of Employment and Economic Development, The Experience of Somali Youth in Minnesota, March 2026\",\n    rows: [ { label: \"Somali students\", value: 27 }, { label: \"White students\", value: 42 } ] },\n  { title: \"Working full-time, 8 to 11 years after high school\", summary: \"Young adults who left high school between 2007 and 2016 and were employed in Minnesota.\", unit: \"%\",\n    source: \"Minnesota Department of Employment and Economic Development, The Experience of Somali Youth in Minnesota, March 2026\",\n    rows: [ { label: \"Somali young adults\", value: 50 }, { label: \"White young adults\", value: 65 } ] }\n];\n",
 }
 DATA_ORDER = ["config.js", "impact.js", "publications.js", "community-data.js"]
 

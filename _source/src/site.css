@@ -187,13 +187,15 @@ figure { margin: 0; }
 .step-btn { width: 100%; text-align: left; font-family: var(--ui); color: #fff; background: var(--navy); border: 0; border-top: 4px solid var(--gold); padding: 0.9rem 0.85rem 1rem; cursor: pointer; display: flex; flex-direction: column; gap: 0.5rem; border-radius: 0; }
 .step-btn .n { font-weight: 800; font-size: 1.6rem; line-height: 1; color: var(--gold); font-stretch: 88%; }
 .steps li { min-width: 0; }
-.step-btn .t { hyphens: auto; overflow-wrap: break-word; font-weight: 700; font-size: 1.02rem; line-height: 1.25; }
+.step-btn .t { font-weight: 700; font-size: 1.02rem; line-height: 1.25; }
 .step-btn:hover { background: var(--navy-mid); }
 .step-btn[aria-pressed="true"] { background: var(--gold); color: var(--navy-deep); border-top-color: var(--navy-deep); }
 .step-btn[aria-pressed="true"] .n { color: var(--navy-deep); }
 .steps li + li .step-btn { border-top-width: 1px; border-top-color: rgba(255,255,255,0.25); }
 .steps li:first-child .step-btn, .steps li .step-btn { }
-@media (min-width: 62rem) {
+@media (min-width: 40rem) and (max-width: 71.99rem) { .steps { grid-template-columns: repeat(4, 1fr); gap: 3px; } .steps li .step-btn, .steps li + li .step-btn { border-top: 4px solid var(--gold); height: 100%; } }
+@media (min-width: 72rem) {
+  .step-btn .t { font-size: 0.92rem; }
   .steps { grid-template-columns: repeat(8, 1fr); align-items: end; gap: 3px; }
   .steps li .step-btn, .steps li + li .step-btn { border-top: 4px solid var(--gold); min-height: calc(6rem + var(--i) * 1.6rem); height: 100%; justify-content: flex-start; }
   .steps li .step-btn[aria-pressed="true"] { border-top-color: var(--navy-deep); }
@@ -244,8 +246,8 @@ figure { margin: 0; }
 .section:first-of-type { border-top: 0; }
 .section h2 { margin-bottom: 1.25rem; }
 .checks { list-style: none; padding: 0; margin: 1.25rem 0 0; }
-.checks li { padding: 0.55rem 0 0.55rem 1.6rem; position: relative; border-bottom: 1px solid var(--line); font-family: var(--ui); font-size: 1rem; }
-.checks li::before { content: ""; position: absolute; left: 0.1rem; top: 1.05rem; width: 0.6rem; height: 0.6rem; background: var(--gold); }
+.checks li { padding: 0.6rem 0; border-bottom: 1px solid var(--line); font-family: var(--ui); font-size: 1rem; }
+.checks li:first-child { border-top: 1px solid var(--line); }
 blockquote { margin: 0; padding: 0 0 0 1.5rem; border-left: 4px solid var(--gold); font-size: 1.3rem; line-height: 1.45; color: var(--navy); }
 
 /* Publications */
@@ -314,3 +316,25 @@ address { font-style: normal; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print { .site-header, .topline, .site-footer form, .nav-toggle { display: none; } }
+
+/* Homepage statement, work rows in two columns, data facts */
+.intro { padding-bottom: 0; }
+.statement { font-family: var(--read); font-size: clamp(1.35rem, 2.2vw, 1.85rem); line-height: 1.45; color: var(--navy); max-width: 34em; margin: 0; }
+.intro-more { margin-top: 1.5rem; color: var(--muted); }
+@media (min-width: 48rem) { .rows-2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 4vw, 4rem); } }
+.facts { list-style: none; margin: 0; padding: 0; display: grid; border-top: 3px solid var(--navy); }
+.facts li { padding: 1.5rem 0; border-bottom: 1px solid #c5ccd9; }
+.facts p { font-size: 1.1rem; line-height: 1.55; max-width: 42em; margin: 0; }
+.facts b { font-family: var(--ui); font-weight: 750; color: var(--navy); }
+.facts .src { font-family: var(--ui); font-size: 0.85rem; color: var(--muted); margin-top: 0.6rem; }
+.facts .src a { color: var(--muted); }
+@media (min-width: 62rem) { .facts { grid-template-columns: repeat(3, 1fr); column-gap: 2.5rem; border-top: 0; } .facts li { border-bottom: 0; border-top: 3px solid var(--navy); } }
+
+/* Our work: one list of areas */
+.areas { list-style: none; margin: clamp(2.5rem, 5vw, 4rem) 0 0; padding: 0; border-top: 3px solid var(--navy); }
+.areas li { display: grid; gap: 0.5rem 3rem; padding: 1.75rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 6rem; }
+@media (min-width: 52rem) { .areas li { grid-template-columns: 17rem 1fr; } }
+.areas h2 { font-size: 1.3rem; }
+.areas p { margin: 0; }
+.areas .includes { font-family: var(--ui); font-size: 0.95rem; color: var(--muted); margin-top: 0.6rem; }
+[hidden] { display: none !important; }

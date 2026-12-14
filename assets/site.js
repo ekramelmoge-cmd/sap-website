@@ -55,7 +55,10 @@
   });
 
   /* Impact ledger: figures come from data/impact.js; null means not yet verified */
-  $$("[data-impact]").forEach(function (dl) {
+  var verified = (window.SAP_IMPACT || []).some(function (m) { return m.value != null && m.value !== ""; });
+  $$("[data-impact-section]").forEach(function (x) { x.hidden = !verified; });
+  $$("[data-impact-empty]").forEach(function (x) { x.hidden = verified; });
+  if (verified) $$("[data-impact]").forEach(function (dl) {
     (window.SAP_IMPACT || []).forEach(function (m) {
       var row = el("div"); row.appendChild(el("dt", null, m.label));
       var dd = el("dd");
