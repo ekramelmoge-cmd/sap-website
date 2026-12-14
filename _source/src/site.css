@@ -14,8 +14,8 @@
   --line: #d3d8e1;
   --ink: #131c2e;
   --muted: #4d5a72;
-  --ui: "Public Sans", "Helvetica Neue", Arial, sans-serif;
-  --read: "Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --ui: "Open Sans", "Helvetica Neue", Arial, sans-serif;
+  --read: "Open Sans", "Helvetica Neue", Arial, sans-serif;
   --wrap: 76rem;
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --space: clamp(3.5rem, 7vw, 6rem);
@@ -25,7 +25,7 @@
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 6rem; }
 body {
   margin: 0; background: var(--paper); color: var(--ink);
-  font-family: var(--read); font-size: 1.0625rem; line-height: 1.6;
+  font-family: var(--read); font-size: 1rem; line-height: 1.65;
 }
 img, svg { max-width: 100%; display: block; }
 a { color: var(--navy-mid); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
@@ -33,16 +33,16 @@ a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 .on-navy :focus-visible, .site-footer :focus-visible { outline-color: #fff; }
 
-h1, h2, h3, h4 { font-family: var(--ui); color: var(--navy); margin: 0; line-height: 1.08; letter-spacing: -0.015em; text-wrap: balance; }
-h1 { font-size: clamp(2rem, 3.4vw, 2.75rem); font-weight: 750; }
-h2 { font-size: clamp(1.5rem, 2.3vw, 2rem); font-weight: 700; }
-h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.005em; }
+h1, h2, h3, h4 { font-family: var(--ui); color: var(--navy); margin: 0; line-height: 1.25; letter-spacing: 0; text-wrap: balance; }
+h1 { font-size: clamp(1.85rem, 3vw, 2.4rem); font-weight: 700; }
+h2 { font-size: clamp(1.35rem, 1.9vw, 1.6rem); font-weight: 700; }
+h3 { font-size: 1.12rem; font-weight: 700; line-height: 1.3; }
 h4 { font-size: 1.05rem; font-weight: 700; line-height: 1.3; letter-spacing: 0; }
 p { margin: 0 0 1.1em; max-width: 38em; }
 h2 + p { margin-top: 0.9rem; }
 p:last-child { margin-bottom: 0; }
 ul, ol { padding-left: 1.2em; }
-.lede { font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.55; color: var(--ink); }
+.lede { font-size: clamp(1.08rem, 1.4vw, 1.2rem); line-height: 1.6; color: var(--ink); }
 .small { font-family: var(--ui); font-size: 0.97rem; line-height: 1.5; color: var(--muted); }
 .kicker { font-family: var(--ui); font-weight: 650; font-size: 0.95rem; color: var(--gold-ink); margin: 0 0 0.9rem; }
 .on-navy .kicker { color: var(--gold); }
@@ -153,12 +153,12 @@ figure { margin: 0; }
 
 /* Hero */
 .hero { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
-.hero h1 { font-size: clamp(1.75rem, 2.4vw, 2.15rem); font-weight: 750; line-height: 1.15; letter-spacing: -0.01em; max-width: none; text-wrap: balance; }
+.hero h1 { font-size: clamp(1.75rem, 2.4vw, 2.15rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.01em; max-width: none; text-wrap: balance; }
 .hero .lede { color: #dfe5f0; margin-top: 1.25rem; max-width: 40em; }
 
 /* Page header for inner pages */
 .page-head { padding-block: clamp(2.5rem, 5vw, 4rem); }
-.page-head h1 { font-size: clamp(2rem, 3.4vw, 2.75rem); max-width: 24ch; }
+.page-head h1 { font-size: clamp(1.85rem, 3vw, 2.4rem); max-width: none; }
 .page-head .lede { margin-top: 1.4rem; color: #dfe5f0; max-width: 36em; }
 .crumbs { font-family: var(--ui); font-size: 0.95rem; margin-bottom: 1.5rem; color: #c3cce0; }
 .crumbs a { color: #fff; }
@@ -318,7 +318,7 @@ address { font-style: normal; }
 
 /* Homepage statement, work rows in two columns, data facts */
 .intro { padding-bottom: 0; }
-.statement { font-family: var(--read); font-size: clamp(1.35rem, 2.2vw, 1.85rem); line-height: 1.45; color: var(--navy); max-width: 34em; margin: 0; }
+.statement { font-family: var(--read); font-size: clamp(1.2rem, 1.8vw, 1.5rem); line-height: 1.55; color: var(--navy); max-width: 34em; margin: 0; }
 .intro-more { margin-top: 1.5rem; color: var(--muted); }
 @media (min-width: 48rem) { .rows-2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 4vw, 4rem); } }
 .facts { list-style: none; margin: 0; padding: 0; display: grid; border-top: 3px solid var(--navy); }
@@ -345,7 +345,7 @@ address { font-style: normal; }
 .hero, .page-head { background-color: var(--navy); background-image: var(--lattice); }
 .hero { padding: 0; text-align: center; }
 .hero-inner { padding-block: clamp(4rem, 9vw, 7rem); }
-.hero h1 { font-size: clamp(2.1rem, 4vw, 3.1rem); font-weight: 750; white-space: normal; text-wrap: balance; }
+.hero h1 { font-size: clamp(1.9rem, 3.4vw, 2.6rem); font-weight: 700; white-space: normal; text-wrap: balance; }
 .hero .tagline { font-family: var(--ui); font-weight: 600; font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: var(--gold); margin: 1rem auto 0; max-width: none; letter-spacing: 0.01em; }
 .hero .lede { margin: 1.5rem auto 0; max-width: 34em; }
 .hero .actions { justify-content: center; }
@@ -354,3 +354,17 @@ address { font-style: normal; }
 .site-footer { padding-top: 0; }
 .site-footer > .weave-thin { margin-bottom: clamp(3rem, 6vw, 4.5rem); }
 /* end woven pattern */
+
+/* Centred headings, in the manner of hmong.org */
+.head { margin-inline: auto; text-align: center; }
+.head p { margin-inline: auto; }
+.page-head { text-align: center; }
+.page-head h1, .page-head .lede { margin-inline: auto; }
+.page-head .crumbs { text-align: center; }
+.statement, .intro-more { margin-inline: auto; text-align: center; }
+.intro .wrap { text-align: center; }
+.closing { text-align: center; }
+.closing h2 { margin-inline: auto; }
+.closing .lede { margin-inline: auto; }
+.closing .actions { justify-content: center; }
+.band-stone > .wrap > p:last-child, #pathway > .wrap > p:last-child { text-align: center; margin-inline: auto; }
