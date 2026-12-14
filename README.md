@@ -1,4 +1,4 @@
-# Somali American Partnership website
+# Somali American Partnerships website
 
 Static site. The files at the top level are what is served.
 

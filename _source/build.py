@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the Somali American Partnership website.
+"""Builds the Somali American Partnerships website.
 
   python3 build.py            -> site/ (multi-page, ready to host) and preview.html (single file)
   python3 build.py --final    -> same, with the gold review notes hidden
@@ -13,7 +13,7 @@ ROOT = pathlib.Path(__file__).parent
 OUT = ROOT / "site"
 REVIEW = "--final" not in sys.argv
 BASE_URL = "https://www.sap-mn.com/"
-ORG = "Somali American Partnership"
+ORG = "Somali American Partnerships"
 EMAIL = "ekram@sap-mn.org"
 PHONE = "612-223-3343"
 FONT_FILES = {"opensans.woff2": "src/fonts/opensans.woff2"}
@@ -140,7 +140,7 @@ def home():
     return """
 <section class="hero on-navy">
   <div class="wrap hero-inner">
-    <h1>Somali American Partnership</h1>
+    <h1>Somali American Partnerships</h1>
     <p class="tagline">Building pathways. Transforming systems. Advancing communities.</p>
     <p class="lede">We work alongside Somali American families on education, economic opportunity and health, from a child's first years to a family's economic footing.</p>
     <div class="actions"><a class="btn btn-gold" href="work.html">Explore our work</a><a class="btn btn-line" href="public-health.html">Public health</a><a class="btn btn-line" href="get-involved.html#partner">Partner with us</a></div>
@@ -292,7 +292,7 @@ def involved_page():
             + '<div><button class="btn btn-navy" type="submit">Send partnership inquiry</button></div><p class="form-status" role="status" aria-live="polite"></p></form></div></section>'
             + sec("donate", "Donate",
                   '<p class="lede">Gifts fund direct work with families and the research behind it.</p>'
-                  '<p>Somali American Partnership is a 501(c)(3) nonprofit organization. Contributions are tax-deductible to the extent allowed by law.</p>'
+                  '<p>Somali American Partnerships is a 501(c)(3) nonprofit organization. Contributions are tax-deductible to the extent allowed by law.</p>'
                   '<p>Secure online giving is being set up. Until then, contact us to make a gift and we will send a receipt for your records.</p>'
                   '<p><a class="btn btn-gold" href="mailto:%s?subject=Making%%20a%%20gift">Email us about giving</a></p>' % EMAIL)
             + '<section class="section split" id="volunteer"><div><h2>Volunteer</h2><p>Mentor a student, help at a community event or share a professional skill. Tell us what you would like to do and when you are available.</p></div>'
@@ -387,14 +387,14 @@ LEDE_PH = [w for w in WORK if w[0] == "public-health"][0][2]
 
 def all_pages():
     return [
-        ("index", "index", "Somali American Partnership | Cradle-to-career pathways in the Twin Cities",
-         "Somali American Partnership works with families, schools, employers and public systems to build equitable pathways from cradle to career across Minneapolis and Saint Paul.", home()),
+        ("index", "index", "Somali American Partnerships | Cradle-to-career pathways in the Twin Cities",
+         "Somali American Partnerships works with families, schools, employers and public systems to build equitable pathways from cradle to career across Minneapolis and Saint Paul.", home()),
         ("about", "about", "About us | %s" % ORG, "Who we are, our mission and vision, our cradle-to-career approach and our values.", about_page()),
         ("work", "work", "Our work | %s" % ORG, "Six connected areas of education and economic work, from early childhood to economic mobility.", work_page()),
         ("public-health", "public-health", "Public health | %s" % ORG, LEDE_PH, public_health_page()),
-        ("research", "research", "Research | %s" % ORG, "Research from Somali American Partnership on education, work and health. Coming soon.", research_page()),
-        ("get-involved", "get-involved", "Get involved | %s" % ORG, "Partner with us, donate or volunteer with Somali American Partnership.", involved_page()),
-        ("contact", "contact", "Contact us | %s" % ORG, "Contact Somali American Partnership in Minneapolis about programs, partnerships and research.", contact_page()),
+        ("research", "research", "Research | %s" % ORG, "Research from Somali American Partnerships on education, work and health. Coming soon.", research_page()),
+        ("get-involved", "get-involved", "Get involved | %s" % ORG, "Partner with us, donate or volunteer with Somali American Partnerships.", involved_page()),
+        ("contact", "contact", "Contact us | %s" % ORG, "Contact Somali American Partnerships in Minneapolis about programs, partnerships and research.", contact_page()),
     ], (lambda h: h)
 
 
@@ -414,7 +414,7 @@ def logos(uid):
 
 def brand(uid):
     return ('<a class="brand" href="index.html" aria-label="%s, home">%s'
-            '<span class="brand-name"><span>Somali American</span><span>Partnership</span></span></a>' % (ORG, logos(uid)))
+            '<span class="brand-name"><span>Somali American</span><span>Partnerships</span></span></a>' % (ORG, logos(uid)))
 
 
 def header(current):
@@ -436,7 +436,7 @@ def footer():
             '<input type="email" id="news-email" name="email" data-label="Please subscribe this address" data-name="your email address" required aria-required="true" autocomplete="email"></div>'
             '<button class="btn btn-gold" type="submit">Subscribe</button><p class="form-status" role="status" aria-live="polite"></p></form>%s</div></div>'
             '<nav class="foot-links" aria-label="Footer"><ul>%s</ul></nav>'
-            '<div class="legal"><span>&copy; 2026 Somali American Partnership. A 501(c)(3) nonprofit organization. Contributions are tax-deductible to the extent allowed by law.</span>%s</div>'
+            '<div class="legal"><span>&copy; 2026 Somali American Partnerships. A 501(c)(3) nonprofit organization. Contributions are tax-deductible to the extent allowed by law.</span>%s</div>'
             '</div></footer>') % (brand("f"), PHONE, EMAIL, EMAIL, note("add social media links."), note("connect a newsletter service (Mailchimp, Constant Contact or similar)."), links, note("add EIN and a privacy policy link."))
 
 

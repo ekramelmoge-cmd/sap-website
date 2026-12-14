@@ -1,4 +1,4 @@
-/* Somali American Partnership — site behaviour. No dependencies. */
+/* Somali American Partnerships — site behaviour. No dependencies. */
 (function () {
   "use strict";
   var CFG = window.SAP_CONFIG || {};
